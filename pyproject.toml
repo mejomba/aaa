@@ -1,0 +1,81 @@
+[build-system]
+# We use setuptools as the build backend. ``setuptools`` and ``wheel`` are the
+# two packages required to build a source distribution and a wheel.
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# ---------------------------------------------------------------------------
+# Core distribution metadata. The ``name`` here is what end users type after
+# ``pip install`` (e.g. ``pip install aaa``). The importable Python package is
+# also called ``aaa`` (see ``[tool.setuptools.packages.find]`` below).
+# ---------------------------------------------------------------------------
+name = "aaa"
+version = "0.1.0"
+description = "A drop-in Django REST Framework authentication system supporting email/phone and social (Google, GitHub) login."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "aaa contributors" },
+]
+keywords = [
+    "django",
+    "djangorestframework",
+    "authentication",
+    "jwt",
+    "oauth",
+    "social-login",
+    "phone-authentication",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Web Environment",
+    "Framework :: Django",
+    "Framework :: Django :: 4.2",
+    "Framework :: Django :: 5.0",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+# Runtime dependencies that pip will install alongside the package.
+dependencies = [
+    "Django>=4.2",
+    "djangorestframework>=3.14",
+    "djangorestframework-simplejwt>=5.3",
+    "requests>=2.28",          # Used by the OAuth client to talk to providers.
+    "PyJWT>=2.6",              # Used to decode Google's OpenID Connect id_token.
+]
+
+[project.optional-dependencies]
+# Extra packages only needed when developing / testing the library itself.
+dev = [
+    "pytest>=7.0",
+    "pytest-django>=4.5",
+    "build>=1.0",
+    "twine>=4.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/mejomba/aaa"
+Repository = "https://github.com/mejomba/aaa"
+Issues = "https://github.com/mejomba/aaa/issues"
+
+[tool.setuptools.packages.find]
+# Only ship the ``aaa`` package (and its sub-packages). The ``tests`` directory
+# and the example project are intentionally excluded from the distribution.
+include = ["aaa*"]
+exclude = ["tests*"]
+
+[tool.pytest.ini_options]
+# Point pytest-django at the throwaway settings module used by the test suite.
+DJANGO_SETTINGS_MODULE = "tests.settings"
+python_files = ["test_*.py", "*_test.py"]

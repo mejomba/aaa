@@ -1,0 +1,7 @@
+# Files to include in the source distribution (sdist) in addition to the
+# Python modules discovered automatically by setuptools.
+include README.md
+include LICENSE
+recursive-include aaa *.py
+recursive-include aaa/templates *
+recursive-exclude tests *
